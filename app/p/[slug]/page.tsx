@@ -30,7 +30,7 @@ async function FriendContent({ params, searchParams }: Props) {
     if (isUnlocked()) {
     return (
       <>
-        <h1 className="mt-4 font-display text-3xl font-semibold text-pine">
+        <h1 className="mt-4 font-display text-3xl font-bold text-pine">
           {owner_name}&apos;s plate is closed 🎄
         </h1>
         <p className="mt-3 text-ink/80">
@@ -48,8 +48,9 @@ async function FriendContent({ params, searchParams }: Props) {
       <p className="mt-4 text-sm font-semibold uppercase tracking-widest text-cranberry">
         Christmas 2026
       </p>
-      <h1 className="mt-2 font-display text-3xl font-semibold text-pine">
-        Add a spoonful to {owner_name}&apos;s plate 🍛
+      <h1 className="mt-2 font-display text-4xl font-bold leading-tight tracking-tight">
+        <span className="text-pine">Add a spoonful to</span>{" "}
+        <span className="text-cranberry">{owner_name}&apos;s plate</span> 🍛
       </h1>
       <p className="mt-3 text-ink/80">
         Send a prayer, a joke or a thank-you. {owner_name} will read it on

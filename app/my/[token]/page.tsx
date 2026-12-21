@@ -64,8 +64,9 @@ async function PlateContent({ params }: Props) {
 
   return (
     <>
-      <h1 className="text-center font-display text-3xl font-semibold text-pine">
-        {owner_name}&apos;s plate
+      <h1 className="text-center font-display text-4xl font-bold tracking-tight">
+        <span className="text-pine">{owner_name}&apos;s</span>{" "}
+        <span className="text-cranberry">plate</span>
       </h1>
 
       <div className="mt-6 text-center">
@@ -79,7 +80,7 @@ async function PlateContent({ params }: Props) {
 
       {unlocked ? (
         <section className="mt-10">
-          <h2 className="font-display text-2xl font-semibold text-cranberry">
+          <h2 className="font-display text-2xl font-bold text-cranberry">
             Merry Christmas! Your plate 🎄
           </h2>
           {messages.length === 0 ? (

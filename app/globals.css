@@ -11,8 +11,8 @@
   --color-ink: #2b1d14;
   /* The rice stays jollof orange */
   --color-jollof: #d9480f;
-  --font-display: var(--font-fraunces);
-  --font-sans: var(--font-dmsans);
+  --font-display: var(--font-fredoka);
+  --font-sans: var(--font-nunito);
 }
 
 body {
