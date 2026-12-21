@@ -9,8 +9,9 @@ export default function Home({ searchParams }: Props) {
       <p className="mt-4 text-sm font-semibold uppercase tracking-widest text-cranberry">
         Christmas 2026
       </p>
-      <h1 className="mt-2 font-display text-4xl font-semibold text-pine">
-        Fill a plate with Christmas love 🍛
+      <h1 className="mt-2 font-display text-5xl font-bold leading-tight tracking-tight">
+        <span className="text-pine">Fill a plate</span>{" "}
+        <span className="text-cranberry">with Christmas love</span> 🍛
       </h1>
       <p className="mt-3 text-ink/80">
         Get your plate and share the link on WhatsApp. Friends add a spoonful: a

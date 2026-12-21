@@ -27,7 +27,7 @@ async function ThanksContent({ params, searchParams }: Props) {
 
   return (
     <>
-      <h1 className="mt-4 font-display text-3xl font-semibold text-pine">
+      <h1 className="mt-4 font-display text-3xl font-bold text-pine">
         Spoonful added 🎉
       </h1>
       <p className="mt-3 text-ink/80">
@@ -35,7 +35,7 @@ async function ThanksContent({ params, searchParams }: Props) {
       </p>
 
       <section className="mt-8 rounded-2xl border-l-4 border-gold bg-white p-5 shadow-sm">
-        <h2 className="font-display text-xl font-semibold text-cranberry">
+        <h2 className="font-display text-xl font-bold text-cranberry">
           Now get your own plate
         </h2>
         <p className="mt-1 text-sm text-ink/70">

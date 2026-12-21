@@ -15,7 +15,7 @@ export default function Error({
 
   return (
     <main className="mx-auto max-w-md p-6 text-center">
-      <h1 className="mt-10 font-display text-3xl font-semibold text-pine">
+      <h1 className="mt-10 font-display text-3xl font-bold text-pine">
         The pot is taking a moment 🍲
       </h1>
       <p className="mt-3 text-ink/80">
