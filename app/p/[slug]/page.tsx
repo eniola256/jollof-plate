@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
+import Link from "next/link";
 import { sql } from "@/lib/db";
 import { addSpoonful } from "@/app/actions";
 import { isUnlocked } from "@/lib/unlock";
@@ -36,9 +37,9 @@ async function FriendContent({ params, searchParams }: Props) {
         <p className="mt-3 text-ink/80">
           Christmas has come and the messages are open. Want a plate of your own?
         </p>
-        <a href="/" className="btn mt-6 block text-center">
+        <Link href="/" className="btn mt-6 block text-center">
           Get my plate
-        </a>
+        </Link>
       </>
     );
   }

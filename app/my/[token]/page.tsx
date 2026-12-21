@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { sql } from "@/lib/db";
 import Plate from "@/components/JollofPlate";
+import CopyLinkButton from "@/components/CopyLinkButton";
 import { isUnlocked } from "@/lib/unlock";
 
 type Props = { params: Promise<{ token: string }> };
@@ -103,7 +104,7 @@ async function PlateContent({ params }: Props) {
           <p className="mt-6 text-center text-sm">
             🔒 Messages unlock on Christmas morning. No peeking!
           </p>
-                    {whatsappHref && shareUrl ? (
+          {whatsappHref && shareUrl ? (
             <div className="mt-6">
               <a
                 href={whatsappHref}
@@ -120,9 +121,24 @@ async function PlateContent({ params }: Props) {
           ) : (
             <p className="mt-6 text-center">Share this link: /p/{share_slug}</p>
           )}
-          <p className="mt-2 text-center text-sm text-ink/60">
-            Save this page&apos;s link. It&apos;s the only way back to your plate.
-          </p>
+
+          <section className="mt-8 rounded-2xl border-2 border-gold bg-white p-5 shadow-sm">
+            <h2 className="font-display text-xl font-bold text-cranberry">
+              🔑 Save this page&apos;s link!
+            </h2>
+            <p className="mt-2 text-ink/80">
+              This private link is the <strong>only way back</strong> to your plate
+              on Christmas morning. Copy it now and keep it somewhere safe, like a
+              WhatsApp message to yourself.
+            </p>
+            <p className="mt-2 text-sm text-ink/70">
+              Don&apos;t send it to friends. Anyone who has it can read your
+              messages.
+            </p>
+            <div className="mt-4">
+              <CopyLinkButton />
+            </div>
+          </section>
         </>
       )}
     </>

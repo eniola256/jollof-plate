@@ -22,9 +22,9 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body className={`${fredoka.variable} ${nunito.variable} font-sans antialiased`}>
+      <body className={`${fredoka.variable} ${nunito.variable} font-sans text-center antialiased`}>
         <header className="border-b-2 border-gold bg-pine text-snow">
-          <div className="mx-auto flex max-w-md items-center gap-2 px-6 py-3">
+          <div className="mx-auto flex max-w-md items-center justify-center gap-2 px-6 py-3">
             <span aria-hidden className="text-gold">★</span>
             <Link href="/" className="font-display text-lg font-bold">
               Jollof Plate
