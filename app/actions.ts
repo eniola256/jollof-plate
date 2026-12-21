@@ -24,19 +24,15 @@ export async function createPlate(formData: FormData) {
   redirect(`/my/${token}`);
 }
 
-const KINDS = ["prayer", "joke", "thanks", "other"];
-
 export async function addSpoonful(slug: string, formData: FormData) {
   if (isUnlocked()) redirect(`/p/${slug}`); // plate is closed
 
   const sender = String(formData.get("sender") ?? "").trim();
-  const kind = String(formData.get("kind") ?? "");
   const message = String(formData.get("message") ?? "").trim();
 
   if (
     sender.length < 1 || sender.length > 40 ||
-    message.length < 1 || message.length > 200 ||
-    !KINDS.includes(kind)
+    message.length < 1 || message.length > 200
   ) {
     redirect(`/p/${slug}?error=1`);
   }
@@ -44,7 +40,7 @@ export async function addSpoonful(slug: string, formData: FormData) {
   // Look up the plate and insert in one query
   const rows = await sql`
     insert into spoonfuls (plate_id, sender_name, kind, message)
-    select id, ${sender}, ${kind}, ${message}
+    select id, ${sender}, 'other', ${message}
     from plates where share_slug = ${slug}
     returning id
   `;
