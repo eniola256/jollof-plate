@@ -27,6 +27,13 @@ body {
     border: 1px solid rgb(20 83 45 / 0.25);
     border-radius: 0.75rem;
     padding: 0.85rem 1rem;
+    text-align: center;
+    text-align-last: center; /* centres the selected option in <select> */
+  }
+  /* Multi-line messages read better left-aligned */
+  textarea.field {
+    text-align: left;
+    text-align-last: auto;
   }
   .field:focus {
     border-color: var(--color-pine);
@@ -46,6 +53,13 @@ body {
   }
   .btn:active {
     transform: translateY(1px);
+  }
+  /* Green variant, used for secondary actions like "Copy link" */
+  .btn.btn-pine {
+    background: var(--color-pine);
+  }
+  .btn.btn-pine:hover {
+    background: var(--color-pine-dark);
   }
   .field:focus-visible,
   .btn:focus-visible {
