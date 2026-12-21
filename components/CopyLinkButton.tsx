@@ -3,7 +3,11 @@
 import { useState } from "react";
 
 // Copies the URL of the page it's on (works on https and on localhost)
-export default function CopyLinkButton({ label = "Copy this page's link" }: { label?: string }) {
+export default function CopyLinkButton({
+  label = "🔑 Copy this page's link",
+}: {
+  label?: string;
+}) {
   const [status, setStatus] = useState<"idle" | "copied" | "failed">("idle");
 
   async function copy() {
@@ -21,8 +25,12 @@ export default function CopyLinkButton({ label = "Copy this page's link" }: { la
       <button type="button" onClick={copy} className="btn btn-pine">
         {status === "copied" ? "Copied ✓" : label}
       </button>
-      <p aria-live="polite" className="mt-2 min-h-5 text-sm text-ink/70">
-        {status === "copied" && "Link copied. Now paste it somewhere safe."}
+      {/* Screen readers hear the result; sighted users see "Copied ✓" on the button */}
+      <p
+        aria-live="polite"
+        className={status === "failed" ? "mt-2 text-sm text-ink/70" : "sr-only"}
+      >
+        {status === "copied" && "Link copied."}
         {status === "failed" &&
           "Couldn't copy automatically. Copy the link from your browser's address bar."}
       </p>

@@ -123,21 +123,11 @@ async function PlateContent({ params }: Props) {
           )}
 
           <section className="mt-8 rounded-2xl border-2 border-gold bg-white p-5 shadow-sm">
-            <h2 className="font-display text-xl font-bold text-cranberry">
-              🔑 Save this page&apos;s link!
-            </h2>
-            <p className="mt-2 text-ink/80">
-              This private link is the <strong>only way back</strong> to your plate
-              on Christmas morning. Copy it now and keep it somewhere safe, like a
-              WhatsApp message to yourself.
+            <CopyLinkButton />
+            <p className="mt-3 text-ink/80">
+              This link is the <strong>only way</strong> to open your plate. Save
+              it and keep it private.
             </p>
-            <p className="mt-2 text-sm text-ink/70">
-              Don&apos;t send it to friends. Anyone who has it can read your
-              messages.
-            </p>
-            <div className="mt-4">
-              <CopyLinkButton />
-            </div>
           </section>
         </>
       )}
