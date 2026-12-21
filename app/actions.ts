@@ -4,8 +4,9 @@ import { redirect } from "next/navigation";
 import { customAlphabet } from "nanoid";
 import { randomBytes } from "crypto";
 import { sql } from "@/lib/db";
-
+import { isUnlocked } from "@/lib/unlock";
 // Short, URL-safe slug: lowercase letters and digits only
+
 const makeSlug = customAlphabet("abcdefghijkmnpqrstuvwxyz23456789", 8);
 
 export async function createPlate(formData: FormData) {
@@ -26,6 +27,8 @@ export async function createPlate(formData: FormData) {
 const KINDS = ["prayer", "joke", "thanks", "other"];
 
 export async function addSpoonful(slug: string, formData: FormData) {
+  if (isUnlocked()) redirect(`/p/${slug}`); // plate is closed
+
   const sender = String(formData.get("sender") ?? "").trim();
   const kind = String(formData.get("kind") ?? "");
   const message = String(formData.get("message") ?? "").trim();

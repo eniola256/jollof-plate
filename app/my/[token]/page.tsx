@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { sql } from "@/lib/db";
 import Plate from "@/components/JollofPlate";
+import { isUnlocked } from "@/lib/unlock";
 
 type Props = { params: Promise<{ token: string }> };
 
@@ -23,11 +24,7 @@ const KIND_EMOJI: Record<string, string> = {
   other: "💬",
 };
 
-// Fails closed: a missing or invalid UNLOCK_AT means "locked"
-function isUnlocked() {
-  const at = new Date(process.env.UNLOCK_AT ?? "").getTime(); // NaN if missing
-  return Date.now() >= at; // any comparison with NaN is false
-}
+
 
 async function PlateContent({ params }: Props) {
   const { token } = await params;
@@ -44,6 +41,15 @@ async function PlateContent({ params }: Props) {
   if (rows.length === 0) notFound();
 
   const { id, share_slug, owner_name, total } = rows[0];
+
+    // Full share link + WhatsApp message (no button if SITE_URL isn't set)
+  const siteUrl = process.env.SITE_URL;
+  const shareUrl = siteUrl ? `${siteUrl}/p/${share_slug}` : null;
+  const whatsappHref = shareUrl
+    ? `https://wa.me/?text=${encodeURIComponent(
+        `Add a spoonful to my jollof plate this Christmas 🍛🎄 Send me a prayer, a joke or a thank-you. I'll open them all on Christmas morning: ${shareUrl}`
+      )}`
+    : null;
 
   // Only query message text if unlocked
   const unlocked = isUnlocked();
@@ -96,7 +102,23 @@ async function PlateContent({ params }: Props) {
           <p className="mt-6 text-center text-sm">
             🔒 Messages unlock on Christmas morning. No peeking!
           </p>
-          <p className="mt-6 text-center">Share this link: /p/{share_slug}</p>
+                    {whatsappHref && shareUrl ? (
+            <div className="mt-6">
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn block text-center"
+              >
+                Share my plate on WhatsApp
+              </a>
+              <p className="mt-3 break-all text-center text-xs text-ink/60">
+                {shareUrl}
+              </p>
+            </div>
+          ) : (
+            <p className="mt-6 text-center">Share this link: /p/{share_slug}</p>
+          )}
           <p className="mt-2 text-center text-sm text-ink/60">
             Save this page&apos;s link. It&apos;s the only way back to your plate.
           </p>

@@ -7,8 +7,16 @@ const fraunces = Fraunces({ subsets: ["latin"], variable: "--font-fraunces" });
 const dmSans = DM_Sans({ subsets: ["latin"], variable: "--font-dmsans" });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.SITE_URL ?? "http://localhost:3000"),
   title: "Jollof Plate",
   description: "Fill your friends' plates with Christmas love.",
+  openGraph: {
+    title: "Jollof Plate 🍛🎄",
+    description:
+      "Get a plate, share your link, and let friends fill it with Christmas messages.",
+    siteName: "Jollof Plate",
+    type: "website",
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { sql } from "@/lib/db";
 import { addSpoonful } from "@/app/actions";
+import { isUnlocked } from "@/lib/unlock";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -25,6 +26,22 @@ async function FriendContent({ params, searchParams }: Props) {
   const rows = await sql`select owner_name from plates where share_slug = ${slug}`;
   if (rows.length === 0) notFound();
   const { owner_name } = rows[0];
+
+    if (isUnlocked()) {
+    return (
+      <>
+        <h1 className="mt-4 font-display text-3xl font-semibold text-pine">
+          {owner_name}&apos;s plate is closed 🎄
+        </h1>
+        <p className="mt-3 text-ink/80">
+          Christmas has come and the messages are open. Want a plate of your own?
+        </p>
+        <a href="/" className="btn mt-6 block text-center">
+          Get my plate
+        </a>
+      </>
+    );
+  }
 
   return (
     <>
