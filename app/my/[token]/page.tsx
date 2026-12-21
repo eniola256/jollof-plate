@@ -58,7 +58,7 @@ async function PlateContent({ params }: Props) {
 
   return (
     <>
-      <h1 className="text-center font-display text-3xl font-semibold">
+      <h1 className="text-center font-display text-3xl font-semibold text-pine">
         {owner_name}&apos;s plate
       </h1>
 
@@ -73,7 +73,7 @@ async function PlateContent({ params }: Props) {
 
       {unlocked ? (
         <section className="mt-10">
-          <h2 className="font-display text-2xl font-semibold">
+          <h2 className="font-display text-2xl font-semibold text-cranberry">
             Merry Christmas! Your plate 🎄
           </h2>
           {messages.length === 0 ? (
@@ -81,7 +81,7 @@ async function PlateContent({ params }: Props) {
           ) : (
             <ul className="mt-4 flex flex-col gap-3">
               {messages.map((m, i) => (
-                <li key={i} className="rounded-2xl bg-white p-4 shadow-sm">
+                <li key={i} className="rounded-2xl border-l-4 border-gold bg-white p-4 shadow-sm">
                   <p>{m.message}</p>
                   <p className="mt-2 text-sm text-ink/60">
                     {KIND_EMOJI[m.kind]} from {m.sender_name}

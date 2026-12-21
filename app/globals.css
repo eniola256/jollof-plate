@@ -1,18 +1,57 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-cream: #fff8ee;
-  --color-jollof: #d9480f;
-  --color-jollof-dark: #a63a0b;
-  --color-leaf: #0b6b3a;
+  /* Christmas palette */
+  --color-snow: #fffaf3;
+  --color-cranberry: #b3202a;
+  --color-cranberry-dark: #8f1a22;
+  --color-pine: #14532d;
+  --color-pine-dark: #0e3d21;
+  --color-gold: #c99a2e;
   --color-ink: #2b1d14;
+  /* The rice stays jollof orange */
+  --color-jollof: #d9480f;
   --font-display: var(--font-fraunces);
   --font-sans: var(--font-dmsans);
 }
 
 body {
-  background: var(--color-cream);
+  background: var(--color-snow);
   color: var(--color-ink);
+}
+
+@layer components {
+  .field {
+    width: 100%;
+    background: #ffffff;
+    border: 1px solid rgb(20 83 45 / 0.25);
+    border-radius: 0.75rem;
+    padding: 0.85rem 1rem;
+  }
+  .field:focus {
+    border-color: var(--color-pine);
+  }
+  .btn {
+    width: 100%;
+    background: var(--color-cranberry);
+    color: #ffffff;
+    font-weight: 600;
+    padding: 0.85rem 1rem;
+    border-radius: 0.75rem;
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.05s ease;
+  }
+  .btn:hover {
+    background: var(--color-cranberry-dark);
+  }
+  .btn:active {
+    transform: translateY(1px);
+  }
+  .field:focus-visible,
+  .btn:focus-visible {
+    outline: 3px solid var(--color-gold);
+    outline-offset: 2px;
+  }
 }
 
 @keyframes plate-in {

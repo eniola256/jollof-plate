@@ -28,26 +28,57 @@ async function FriendContent({ params, searchParams }: Props) {
 
   return (
     <>
-      <h1 className="text-2xl font-bold">Add a spoonful to {owner_name}&apos;s plate 🍛</h1>
-      <p className="mt-2 text-sm">
-        Send a prayer, a joke or a thank-you. {owner_name} can read it on Christmas morning.
+      <p className="mt-4 text-sm font-semibold uppercase tracking-widest text-cranberry">
+        Christmas 2026
+      </p>
+      <h1 className="mt-2 font-display text-3xl font-semibold text-pine">
+        Add a spoonful to {owner_name}&apos;s plate 🍛
+      </h1>
+      <p className="mt-3 text-ink/80">
+        Send a prayer, a joke or a thank-you. {owner_name} will read it on
+        Christmas morning.
       </p>
 
-      <form action={addSpoonful.bind(null, slug)} className="mt-6 flex flex-col gap-3">
-        <input name="sender" placeholder="Your name" maxLength={40} required
-          className="rounded border p-3" />
-        <select name="kind" className="rounded border p-3" defaultValue="prayer">
+      <form action={addSpoonful.bind(null, slug)} className="mt-8 flex flex-col gap-3">
+        <label htmlFor="sender" className="text-sm font-medium text-pine">
+          Your name
+        </label>
+        <input
+          id="sender"
+          name="sender"
+          placeholder="So they know who it's from"
+          maxLength={40}
+          required
+          className="field"
+        />
+
+        <label htmlFor="kind" className="mt-2 text-sm font-medium text-pine">
+          What kind of spoonful?
+        </label>
+        <select id="kind" name="kind" className="field" defaultValue="prayer">
           <option value="prayer">🙏 Prayer</option>
           <option value="joke">😂 Joke</option>
           <option value="thanks">❤️ Thank-you</option>
           <option value="other">💬 Something else</option>
         </select>
-        <textarea name="message" placeholder="Your message (max 200 characters)"
-          maxLength={200} rows={4} required className="rounded border p-3" />
-        {error && <p className="text-sm text-red-600">Please fill in every field.</p>}
-        <button className="rounded bg-orange-600 p-3 font-semibold text-white">
-          Add my spoonful
-        </button>
+
+        <label htmlFor="message" className="mt-2 text-sm font-medium text-pine">
+          Your message
+        </label>
+        <textarea
+          id="message"
+          name="message"
+          placeholder="Max 200 characters"
+          maxLength={200}
+          rows={4}
+          required
+          className="field"
+        />
+
+        {error && (
+          <p className="text-sm text-cranberry">Please fill in every field.</p>
+        )}
+        <button className="btn mt-2">Add my spoonful</button>
       </form>
     </>
   );
