@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { sql } from "@/lib/db";
-
+import Plate from "@/components/JollofPlate";
 
 type Props = { params: Promise<{ token: string }> };
 
@@ -15,7 +15,6 @@ export default function MyPlate({ params }: Props) {
     </main>
   );
 }
-const FULL_AT = 20;
 
 const KIND_EMOJI: Record<string, string> = {
   prayer: "🙏",
@@ -45,7 +44,6 @@ async function PlateContent({ params }: Props) {
   if (rows.length === 0) notFound();
 
   const { id, share_slug, owner_name, total } = rows[0];
-  const pct = Math.min(100, Math.round((total / FULL_AT) * 100));
 
   // Only query message text if unlocked
   const unlocked = isUnlocked();
@@ -60,30 +58,32 @@ async function PlateContent({ params }: Props) {
 
   return (
     <>
-      <h1 className="text-2xl font-bold">{owner_name}&apos;s plate 🍛</h1>
+      <h1 className="text-center font-display text-3xl font-semibold">
+        {owner_name}&apos;s plate
+      </h1>
 
-      <p className="mt-4 text-lg">
-        {total === 0
-          ? "Your plate is empty. Share your link to start filling it."
-          : `${total} ${total === 1 ? "spoonful" : "spoonfuls"} so far`}
-      </p>
-
-      <div className="mt-3 h-4 w-full overflow-hidden rounded-full bg-orange-100">
-        <div className="h-full bg-orange-600" style={{ width: `${pct}%` }} />
+      <div className="mt-6 text-center">
+        <Plate total={total} />
+        <p className="mt-3 font-display text-xl">
+          {total === 0
+            ? "Your plate is empty. Share your link to start filling it."
+            : `${total} ${total === 1 ? "spoonful" : "spoonfuls"} so far`}
+        </p>
       </div>
-      <p className="mt-1 text-xs text-gray-500">{pct}% full</p>
 
       {unlocked ? (
-        <section className="mt-8">
-          <h2 className="text-xl font-semibold">Merry Christmas! Your plate 🎄</h2>
+        <section className="mt-10">
+          <h2 className="font-display text-2xl font-semibold">
+            Merry Christmas! Your plate 🎄
+          </h2>
           {messages.length === 0 ? (
             <p className="mt-3">No spoonfuls this time. Share your link next year!</p>
           ) : (
             <ul className="mt-4 flex flex-col gap-3">
               {messages.map((m, i) => (
-                <li key={i} className="rounded-lg border p-4">
+                <li key={i} className="rounded-2xl bg-white p-4 shadow-sm">
                   <p>{m.message}</p>
-                  <p className="mt-2 text-sm text-gray-600">
+                  <p className="mt-2 text-sm text-ink/60">
                     {KIND_EMOJI[m.kind]} from {m.sender_name}
                   </p>
                 </li>
@@ -93,11 +93,11 @@ async function PlateContent({ params }: Props) {
         </section>
       ) : (
         <>
-          <p className="mt-6 text-sm">
+          <p className="mt-6 text-center text-sm">
             🔒 Messages unlock on Christmas morning. No peeking!
           </p>
-          <p className="mt-6">Share this link: /p/{share_slug}</p>
-          <p className="mt-2 text-sm">
+          <p className="mt-6 text-center">Share this link: /p/{share_slug}</p>
+          <p className="mt-2 text-center text-sm text-ink/60">
             Save this page&apos;s link. It&apos;s the only way back to your plate.
           </p>
         </>
