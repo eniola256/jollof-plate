@@ -48,7 +48,7 @@ async function PlateContent({ params }: Props) {
   const shareUrl = siteUrl ? `${siteUrl}/p/${share_slug}` : null;
   const whatsappHref = shareUrl
     ? `https://wa.me/?text=${encodeURIComponent(
-        `Add a spoonful to my jollof plate this Christmas 🍛🎄 Send me a prayer, a joke or a thank-you. I'll open them all on Christmas morning: ${shareUrl}`
+        `As you no invite me com chop rice, fill my plate with your words. When christmas come i go read am\n\n${shareUrl}`
       )}`
     : null;
 
