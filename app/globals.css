@@ -30,6 +30,11 @@ body {
     text-align: center;
     text-align-last: center; /* centres the selected option in <select> */
   }
+  /* Multi-line messages read better left-aligned */
+  textarea.field {
+    text-align: left;
+    text-align-last: auto;
+  }
   .field:focus {
     border-color: var(--color-pine);
   }
