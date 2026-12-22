@@ -18,13 +18,6 @@ export default function MyPlate({ params }: Props) {
   );
 }
 
-const KIND_EMOJI: Record<string, string> = {
-  prayer: "🙏",
-  joke: "😂",
-  thanks: "❤️",
-  other: "💬",
-};
-
 
 
 async function PlateContent({ params }: Props) {
@@ -56,7 +49,7 @@ async function PlateContent({ params }: Props) {
   const unlocked = isUnlocked();
   const messages = unlocked
     ? await sql`
-        select sender_name, kind, message
+        select sender_name, message
         from spoonfuls
         where plate_id = ${id}
         order by created_at asc
@@ -92,7 +85,7 @@ async function PlateContent({ params }: Props) {
                 <li key={i} className="rounded-2xl border-l-4 border-gold bg-white p-4 shadow-sm">
                   <p>{m.message}</p>
                   <p className="mt-2 text-sm text-ink/60">
-                    {KIND_EMOJI[m.kind]} from {m.sender_name}
+                    from {m.sender_name}
                   </p>
                 </li>
               ))}

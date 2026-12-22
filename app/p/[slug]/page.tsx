@@ -54,8 +54,7 @@ async function FriendContent({ params, searchParams }: Props) {
         <span className="text-cranberry">{owner_name}&apos;s plate</span> 🍛
       </h1>
       <p className="mt-3 text-ink/80">
-        Send a prayer, a joke or a thank-you. {owner_name} will read it on
-        Christmas morning.
+        {owner_name} will read it on Christmas morning.
       </p>
 
       <form action={addSpoonful.bind(null, slug)} className="mt-8 flex flex-col gap-3">
@@ -70,16 +69,6 @@ async function FriendContent({ params, searchParams }: Props) {
           required
           className="field"
         />
-
-        <label htmlFor="kind" className="mt-2 text-sm font-medium text-pine">
-          What kind of spoonful?
-        </label>
-        <select id="kind" name="kind" className="field" defaultValue="prayer">
-          <option value="prayer">🙏 Prayer</option>
-          <option value="joke">😂 Joke</option>
-          <option value="thanks">❤️ Thank-you</option>
-          <option value="other">💬 Something else</option>
-        </select>
 
         <label htmlFor="message" className="mt-2 text-sm font-medium text-pine">
           Your message
