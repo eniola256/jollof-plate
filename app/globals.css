@@ -76,3 +76,16 @@ body {
   animation: plate-in 0.6s ease-out both;
   transform-origin: center;
 }
+
+/* Messages fade up as they scroll into view (see RevealItem) */
+.reveal {
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal-hidden {
+  opacity: 0;
+  transform: translateY(18px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal { transition: none; }
+  .reveal-hidden { opacity: 1; transform: none; }
+}

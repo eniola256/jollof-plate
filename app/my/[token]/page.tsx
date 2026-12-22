@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import { sql } from "@/lib/db";
 import Plate from "@/components/JollofPlate";
 import CopyLinkButton from "@/components/CopyLinkButton";
+import RevealItem from "@/components/RevealItem";
+import SharePlateButton from "@/components/SharePlateButton";
 import { isUnlocked } from "@/lib/unlock";
 
 type Props = { params: Promise<{ token: string }> };
@@ -47,6 +49,14 @@ async function PlateContent({ params }: Props) {
 
   // Only query message text if unlocked
   const unlocked = isUnlocked();
+  const word = total === 1 ? "spoonful" : "spoonfuls";
+  const countText = unlocked
+    ? total === 0
+      ? "Your plate is empty"
+      : `Your plate got ${total} ${word}! 🎉`
+    : total === 0
+      ? "Your plate is empty. Share your link to start filling it."
+      : `${total} ${word} so far`;
   const messages = unlocked
     ? await sql`
         select sender_name, message
@@ -66,9 +76,7 @@ async function PlateContent({ params }: Props) {
       <div className="mt-6 text-center">
         <Plate total={total} />
         <p className="mt-3 font-display text-xl">
-          {total === 0
-            ? "Your plate is empty. Share your link to start filling it."
-            : `${total} ${total === 1 ? "spoonful" : "spoonfuls"} so far`}
+          {countText}
         </p>
       </div>
 
@@ -77,17 +85,25 @@ async function PlateContent({ params }: Props) {
           <h2 className="font-display text-2xl font-bold text-cranberry">
             Merry Christmas! Your plate 🎄
           </h2>
+          {total > 0 && (
+            <div className="mt-4">
+              <SharePlateButton name={owner_name} total={total} siteUrl={siteUrl} />
+            </div>
+          )}
           {messages.length === 0 ? (
             <p className="mt-3">No spoonfuls this time. Share your link next year!</p>
           ) : (
             <ul className="mt-4 flex flex-col gap-3">
               {messages.map((m, i) => (
-                <li key={i} className="rounded-2xl border-l-4 border-gold bg-white p-4 shadow-sm">
+                <RevealItem
+                  key={i}
+                  className="rounded-2xl border-l-4 border-gold bg-white p-4 shadow-sm"
+                >
                   <p>{m.message}</p>
                   <p className="mt-2 text-sm text-ink/60">
                     from {m.sender_name}
                   </p>
-                </li>
+                </RevealItem>
               ))}
             </ul>
           )}
