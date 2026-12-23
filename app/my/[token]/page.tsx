@@ -1,7 +1,8 @@
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { sql } from "@/lib/db";
-import Plate from "@/components/JollofPlate";
+import Plate from "@/components/PlateImage";
+import { FULL_AT } from "@/lib/plate";
 import CopyLinkButton from "@/components/CopyLinkButton";
 import RevealItem from "@/components/RevealItem";
 import SharePlateButton from "@/components/SharePlateButton";
@@ -50,13 +51,16 @@ async function PlateContent({ params }: Props) {
   // Only query message text if unlocked
   const unlocked = isUnlocked();
   const word = total === 1 ? "spoonful" : "spoonfuls";
-  const countText = unlocked
-    ? total === 0
-      ? "Your plate is empty"
-      : `Your plate got ${total} ${word}! 🎉`
-    : total === 0
-      ? "Your plate is empty. Share your link to start filling it."
-      : `${total} ${word} so far`;
+  const isFull = total >= FULL_AT;
+  const countText = isFull
+    ? `Your plate is full! ${total} ${word} 🎉`
+    : unlocked
+      ? total === 0
+        ? "Your plate is empty"
+        : `Your plate got ${total} ${word}! 🎉`
+      : total === 0
+        ? "Your plate is empty. Share your link to start filling it."
+        : `${total} ${word} so far`;
   const messages = unlocked
     ? await sql`
         select sender_name, message
@@ -74,6 +78,11 @@ async function PlateContent({ params }: Props) {
       </h1>
 
       <div className="mt-6 text-center">
+        {isFull && (
+          <p className="mb-2 inline-block rounded-full bg-gold/20 px-4 py-1 text-sm font-bold uppercase tracking-widest text-cranberry">
+            Full plate!
+          </p>
+        )}
         <Plate total={total} />
         <p className="mt-3 font-display text-xl">
           {countText}
