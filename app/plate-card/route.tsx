@@ -1,5 +1,5 @@
 import { ImageResponse } from "next/og";
-import { FULL_AT, plateStage } from "@/lib/plate";
+import { plateInfo, plateStage } from "@/lib/plate";
 
 // Portrait "story" picture of a plate, for posting on WhatsApp status etc.
 // Takes only a display name and a count, so it never touches the database
@@ -11,7 +11,8 @@ export async function GET(request: Request) {
   const params = new URL(request.url).searchParams;
   const name = (params.get("name") ?? "").trim().slice(0, 30) || "My";
   const n = Math.max(0, Math.min(500, parseInt(params.get("n") ?? "0", 10) || 0));
-  const isFull = n >= FULL_AT;
+  const info = plateInfo(n);
+  const isFull = info.full;
   const label = n === 1 ? "spoonful" : "spoonfuls";
   const host = process.env.SITE_URL ? new URL(process.env.SITE_URL).host : "";
 
@@ -35,7 +36,7 @@ export async function GET(request: Request) {
         }}
       >
         <div style={{ display: "flex", fontSize: 44, color: "#c99a2e", letterSpacing: 10 }}>
-          {isFull ? "FULL PLATE" : "CHRISTMAS 2026"}
+          {isFull ? "FULL PLATE" : info.number > 1 ? `PLATE ${info.number}` : "CHRISTMAS 2026"}
         </div>
 
         {/* eslint-disable-next-line @next/next/no-img-element */}

@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { sql } from "@/lib/db";
 import Plate from "@/components/PlateImage";
-import { FULL_AT } from "@/lib/plate";
+import { plateInfo } from "@/lib/plate";
 import CopyLinkButton from "@/components/CopyLinkButton";
 import RevealItem from "@/components/RevealItem";
 import SharePlateButton from "@/components/SharePlateButton";
@@ -51,9 +51,10 @@ async function PlateContent({ params }: Props) {
   // Only query message text if unlocked
   const unlocked = isUnlocked();
   const word = total === 1 ? "spoonful" : "spoonfuls";
-  const isFull = total >= FULL_AT;
+  const info = plateInfo(total);
+  const isFull = info.full;
   const countText = isFull
-    ? `Your plate is full! ${total} ${word} 🎉`
+    ? `Plate ${info.number} is full! ${total} ${word} in all 🎉`
     : unlocked
       ? total === 0
         ? "Your plate is empty"
@@ -78,15 +79,22 @@ async function PlateContent({ params }: Props) {
       </h1>
 
       <div className="mt-6 text-center">
-        {isFull && (
+        {(isFull || info.number > 1) && (
           <p className="mb-2 inline-block rounded-full bg-gold/20 px-4 py-1 text-sm font-bold uppercase tracking-widest text-cranberry">
-            Full plate!
+            {isFull ? "Full plate!" : `Plate ${info.number}`}
           </p>
         )}
         <Plate total={total} />
         <p className="mt-3 font-display text-xl">
           {countText}
         </p>
+        {info.completed > 0 && (
+          <p className="mt-1 text-sm text-ink/70">
+            {info.completed === 1
+              ? "1 plate already full, this is your next one"
+              : `${info.completed} plates already full, this is your next one`}
+          </p>
+        )}
       </div>
 
       {unlocked ? (
