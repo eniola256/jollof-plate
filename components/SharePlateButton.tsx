@@ -2,21 +2,19 @@
 
 import { useState } from "react";
 
-// Shares a picture of the plate (name + spoonful count only, never the private link).
+// Shares a picture of the plate (spoonful count only, never the private link).
 // On phones this opens the share sheet (WhatsApp status, Instagram...). Elsewhere it
 // falls back to opening the picture so it can be saved.
 export default function SharePlateButton({
-  name,
   total,
   siteUrl,
 }: {
-  name: string;
   total: number;
   siteUrl?: string;
 }) {
   const [busy, setBusy] = useState(false);
-  const cardUrl = `/plate-card?name=${encodeURIComponent(name)}&n=${total}`;
-  const text = `My plate got ${total} ${total === 1 ? "spoonful" : "spoonfuls"} this Christmas 🍛🎄${
+  const cardUrl = `/plate-card?n=${total}`;
+  const text = `I got ${total} spoon of rice this Christmas 🍛🎄${
     siteUrl ? `\n${siteUrl}` : ""
   }`;
 

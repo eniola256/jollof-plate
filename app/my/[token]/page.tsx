@@ -6,6 +6,7 @@ import { plateInfo } from "@/lib/plate";
 import CopyLinkButton from "@/components/CopyLinkButton";
 import RevealItem from "@/components/RevealItem";
 import SharePlateButton from "@/components/SharePlateButton";
+import ShareMessageButton from "@/components/ShareMessageButton";
 import { isUnlocked } from "@/lib/unlock";
 
 type Props = { params: Promise<{ token: string }> };
@@ -104,7 +105,7 @@ async function PlateContent({ params }: Props) {
           </h2>
           {total > 0 && (
             <div className="mt-4">
-              <SharePlateButton name={owner_name} total={total} siteUrl={siteUrl} />
+              <SharePlateButton total={total} siteUrl={siteUrl} />
             </div>
           )}
           {messages.length === 0 ? (
@@ -120,6 +121,7 @@ async function PlateContent({ params }: Props) {
                   <p className="mt-2 text-sm text-ink/60">
                     from {m.sender_name}
                   </p>
+                  <ShareMessageButton from={m.sender_name} text={m.message} />
                 </RevealItem>
               ))}
             </ul>
